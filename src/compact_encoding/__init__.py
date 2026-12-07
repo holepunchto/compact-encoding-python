@@ -8,10 +8,14 @@ from .fixed import fixed, fixed32, fixed64
 from .float import float32, float64
 from .frame import frame
 from .integer import (
+    int8,
+    int16,
     int24,
+    int32,
     int40,
     int48,
     int56,
+    int64,
     uint,
     uint8,
     uint16,
@@ -20,6 +24,7 @@ from .integer import (
     uint40,
     uint48,
     uint56,
+    uint64,
 )
 from .integer import int_codec as int
 from .json import json_codec as json
@@ -45,10 +50,14 @@ __all__ = [
     "float64",
     "frame",
     "int",
+    "int8",
+    "int16",
     "int24",
+    "int32",
     "int40",
     "int48",
     "int56",
+    "int64",
     "json",
     "record",
     "string",
@@ -60,5 +69,6 @@ __all__ = [
     "uint40",
     "uint48",
     "uint56",
+    "uint64",
     "utf8",
 ]
