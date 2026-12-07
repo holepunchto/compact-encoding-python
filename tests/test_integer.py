@@ -147,6 +147,8 @@ SIZED_UINT_CASES = [
     ("uint48", 281474976710655, "ffffffffffff"),
     ("uint56", 0, "00000000000000"),
     ("uint56", 2**56 - 1, "ffffffffffffff"),
+    ("uint64", 0, "0000000000000000"),
+    ("uint64", 2**64 - 1, "ffffffffffffffff"),
 ]
 
 
@@ -171,6 +173,7 @@ def test_sized_uint_decode(name, value, hexbytes):
         ("uint40", 2**40),
         ("uint48", 2**48),
         ("uint56", 2**56),
+        ("uint64", 2**64),
         ("uint8", -1),
     ],
 )
@@ -191,6 +194,14 @@ def test_uint56_decode_full_width_payload():
 
 
 SIZED_INT_CASES = [
+    ("int8", 0, "00"),
+    ("int8", -1, "01"),
+    ("int8", 127, "fe"),  # 2**7 - 1
+    ("int8", -128, "ff"),  # -2**7
+    ("int16", 32767, "feff"),  # 2**15 - 1
+    ("int16", -32768, "ffff"),  # -2**15
+    ("int32", 2147483647, "feffffff"),  # 2**31 - 1
+    ("int32", -2147483648, "ffffffff"),  # -2**31
     ("int24", 0, "000000"),
     ("int24", -1, "010000"),
     ("int24", 1, "020000"),
@@ -205,6 +216,8 @@ SIZED_INT_CASES = [
     ("int56", -1, "01000000000000"),
     ("int56", 4503599627370495, "feffffffffff1f"),  # 2**52 - 1 (fixture 42)
     ("int56", -4503599627370496, "ffffffffffff1f"),  # -2**52 (fixture 42)
+    ("int64", 2**63 - 1, "feffffffffffffff"),
+    ("int64", -(2**63), "ffffffffffffffff"),
 ]
 
 
@@ -221,10 +234,16 @@ def test_sized_int_decode(name, value, hexbytes):
 @pytest.mark.parametrize(
     "name,bad",
     [
+        ("int8", 128),  # 2**7; zigzag -> 2**8, overflows uint8
+        ("int8", -129),
+        ("int16", 32768),
+        ("int32", -2147483649),
         ("int24", 8388608),  # 2**23; zigzag -> 2**24, overflows uint24
         ("int24", -8388609),  # -(2**23) - 1; zigzag overflows uint24
         ("int56", 2**55),  # zigzag -> 2**56, overflows uint56
         ("int56", -(2**55) - 1),
+        ("int64", 2**63),  # zigzag -> 2**64, overflows uint64
+        ("int64", -(2**63) - 1),
     ],
 )
 def test_sized_int_rejects_out_of_range(name, bad):

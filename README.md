@@ -25,7 +25,7 @@ Every codec exposes `preencode`, `encode`, and `decode`. Pass one to the `encode
 
 | Codec                   | Python type | Notes                      |
 | ----------------------- | ----------- | -------------------------- |
-| `uint`                  | `int`       | varint, `0 .. 2**53 - 1`   |
+| `uint`                  | `int`       | varint, `0 .. 2**64 - 1`   |
 | `int`                   | `int`       | zigzag varint              |
 | `bool`                  | `bool`      | single byte                |
 | `buffer`                | `bytes`     | length-prefixed            |
@@ -34,7 +34,7 @@ Every codec exposes `preencode`, `encode`, and `decode`. Pass one to the `encode
 
 ### Fixed-width numbers
 
-Little-endian, fixed size. Unsigned: `uint8`, `uint16`, `uint24`, `uint32`, `uint40`, `uint48`, `uint56`. Signed: `int24`, `int40`, `int48`, `int56`. IEEE 754 floats: `float32`, `float64`.
+Little-endian, fixed size. Unsigned: `uint8`, `uint16`, `uint24`, `uint32`, `uint40`, `uint48`, `uint56`, `uint64`. Signed, ZigZag encoded into the unsigned codec of the same width: `int8`, `int16`, `int24`, `int32`, `int40`, `int48`, `int56`, `int64`. IEEE 754 floats: `float32`, `float64`.
 
 ### Fixed-width buffers
 
